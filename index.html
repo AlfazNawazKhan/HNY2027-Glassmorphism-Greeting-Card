@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Happy New Year 2027 | Glassmorphism Card</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;600&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- INLINE CSS --- */
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --accent-glow: rgba(167, 139, 250, 0.5);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0a0a1a;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            perspective: 1200px;
+            touch-action: none;
+        }
+
+        /* Aurora Background */
+        .aurora {
+            position: fixed;
+            inset: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(120, 50, 200, 0.4) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(50, 120, 200, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(200, 50, 120, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 60%, rgba(50, 200, 150, 0.2) 0%, transparent 40%);
+            filter: blur(80px);
+            animation: auroraShift 20s ease-in-out infinite alternate;
+            z-index: 0;
+        }
+
+        @keyframes auroraShift {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-5%, 3%) rotate(3deg); }
+        }
+
+        /* Parallax Scene Container */
+        .scene {
+            position: relative;
+            width: min(90vw, 480px);
+            aspect-ratio: 3 / 4;
+            transform-style: preserve-3d;
+            will-change: transform;
+            z-index: 1;
+        }
+
+        /* Glass Card Base */
+        .card {
+            position: absolute;
+            border-radius: 24px;
+            backdrop-filter: blur(20px) saturate(1.4);
+            -webkit-backdrop-filter: blur(20px) saturate(1.4);
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            transform-style: preserve-3d;
+        }
+
+        /* Back Decorative Card */
+        .card--back {
+            inset: 8% 12%;
+            opacity: 0.5;
+            transform: translateZ(-60px);
+        }
+
+        /* Middle Decorative Card */
+        .card--mid {
+            inset: 4% 6%;
+            opacity: 0.7;
+            transform: translateZ(-30px);
+            border-color: rgba(255,255,255,0.1);
+        }
+
+        /* Front Main Card */
+        .card--front {
+            inset: 0;
+            transform: translateZ(0px);
+        }
+
+        /* Typography */
+        .year {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3.5rem, 10vw, 5.5rem);
+            font-weight: 700;
+            font-style: italic;
+            color: var(--text-primary);
+            line-height: 1;
+            text-shadow: 0 0 40px var(--accent-glow);
+            transform: translateZ(40px);
+            margin-bottom: 0.5rem;
+        }
+
+        .greeting {
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            transform: translateZ(25px);
+            margin-bottom: 2rem;
+        }
+
+        .divider {
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--text-secondary), transparent);
+            margin-bottom: 2rem;
+            transform: translateZ(20px);
+        }
+
+        .message {
+            font-size: clamp(0.8rem, 2vw, 0.95rem);
+            line-height: 1.8;
+            color: var(--text-secondary);
+            max-width: 280px;
+            transform: translateZ(15px);
+        }
+
+        /* Floating Orbs for depth reference */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            pointer-events: none;
+        }
+        .orb--1 { width: 80px; height: 80px; top: -30px; right: -20px; transform: translateZ(50px); }
+        .orb--2 { width: 50px; height: 50px; bottom: -15px; left: -10px; transform: translateZ(70px); }
+        .orb--3 { width: 30px; height: 30px; top: 40%; left: -25px; transform: translateZ(90px); background: rgba(167,139,250,0.1); }
+
+        /* Permission Button (Mobile) */
+        .permission-btn {
+            position: fixed;
+            bottom: 30px;
+            padding: 12px 28px;
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            color: var(--text-secondary);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s ease;
+            display: none; /* Shown via JS only when needed */
+        }
+        .permission-btn:hover { background: rgba(255,255,255,0.15); color: #fff; }
+        .permission-btn.hidden { opacity: 0; pointer-events: none; }
+
+        /* Reduced motion preference */
+        @media (prefers-reduced-motion: reduce) {
+            .aurora { animation: none; }
+            .scene { transform: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="aurora"></div>
+
+    <div class="scene" id="scene">
+        <!-- Depth Layers -->
+        <div class="card card--back"></div>
+        <div class="card card--mid"></div>
+        
+        <!-- Main Greeting Card -->
+        <div class="card card--front">
+            <div class="year">2027</div>
+            <div class="greeting">Happy New Year</div>
+            <div class="divider"></div>
+            <p class="message">
+                May this year bring clarity,<br>
+                new perspectives, and<br>
+                moments that shimmer.
+            </p>
+        </div>
+
+        <!-- Floating Depth Orbs -->
+        <div class="orb orb--1"></div>
+        <div class="orb orb--2"></div>
+        <div class="orb orb--3"></div>
+    </div>
+
+    <button class="permission-btn" id="permBtn">ENABLE MOTION SENSOR</button>
+
+    <script>
+        /**
+         * GLASSMORPHISM PARALLAX ENGINE
+         * Handles mouse tracking (desktop) and device orientation (mobile)
+         * Vanilla JS — no framework overhead for sensor APIs
+         */
+        (() => {
+            const scene = document.getElementById('scene');
+            const permBtn = document.getElementById('permBtn');
+            
+            // Configuration
+            const MAX_ROTATION = 15; // degrees
+            const SMOOTHING = 0.08;  // lerp factor (lower = smoother/slower)
+            
+            // State
+            let targetX = 0;
+            let targetY = 0;
+            let currentX = 0;
+            let currentY = 0;
+            let isMobile = false;
+            let hasOrientationPermission = false;
+
+            // --- DESKTOP: Mouse Tracking ---
+            document.addEventListener('mousemove', (e) => {
+                if (isMobile) return;
+                const cx = window.innerWidth / 2;
+                const cy = window.innerHeight / 2;
+                // Normalize to -1...1 range
+                targetX = (e.clientX - cx) / cx;
+                targetY = (e.clientY - cy) / cy;
+            });
+
+            // Reset on mouse leave
+            document.addEventListener('mouseleave', () => {
+                if (!isMobile) {
+                    targetX = 0;
+                    targetY = 0;
+                }
+            });
+
+            // --- MOBILE: Device Orientation ---
+            function handleOrientation(event) {
+                if (!hasOrientationPermission) return;
+                // gamma = left/right tilt (-90 to 90)
+                // beta = front/back tilt (-180 to 180)
+                const gamma = event.gamma || 0; // Clamp typical phone tilt range
+                const beta = event.beta || 0;
+                
+                // Normalize to -1...1 (assuming ~30deg comfortable tilt range)
+                targetX = Math.max(-1, Math.min(1, gamma / 30));
+                targetY = Math.max(-1, Math.min(1, (beta - 45) / 30)); // Offset for natural holding angle
+            }
+
+            // iOS 13+ requires explicit permission
+            async function requestOrientationPermission() {
+                if (typeof DeviceOrientationEvent !== 'undefined' && 
+                    typeof DeviceOrientationEvent.requestPermission === 'function') {
+                    try {
+                        const response = await DeviceOrientationEvent.requestPermission();
+                        if (response === 'granted') {
+                            hasOrientationPermission = true;
+                            window.addEventListener('deviceorientation', handleOrientation);
+                            permBtn.classList.add('hidden');
+                        } else {
+                            alert('Motion sensor permission denied. Tilt effect disabled.');
+                            permBtn.classList.add('hidden');
+                        }
+                    } catch (err) {
+                        console.error(err);
+                        permBtn.classList.add('hidden');
+                    }
+                } else {
+                    // Non-iOS or older devices — no permission needed
+                    hasOrientationPermission = true;
+                    window.addEventListener('deviceorientation', handleOrientation);
+                    permBtn.classList.add('hidden');
+                }
+            }
+
+            // Detect mobile and show permission button if needed
+            function initMobileDetection() {
+                isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+                if (isMobile) {
+                    if (typeof DeviceOrientationEvent !== 'undefined' && 
+                        typeof DeviceOrientationEvent.requestPermission === 'function') {
+                        permBtn.style.display = 'block';
+                        permBtn.addEventListener('click', requestOrientationPermission);
+                    } else {
+                        // Auto-attach for non-iOS
+                        hasOrientationPermission = true;
+                        window.addEventListener('deviceorientation', handleOrientation);
+                    }
+                }
+            }
+
+            // --- ANIMATION LOOP (Smooth Interpolation) ---
+            function animate() {
+                // Linear interpolation for buttery smooth movement
+                currentX += (targetX - currentX) * SMOOTHING;
+                currentY += (targetY - currentY) * SMOOTHING;
+
+                // Apply rotation (invert Y for natural tilt feel)
+                const rotY = currentX * MAX_ROTATION;
+                const rotX = -currentY * MAX_ROTATION;
+
+                scene.style.transform = 
+                    `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+
+                requestAnimationFrame(animate);
+            }
+
+            // --- INIT ---
+            initMobileDetection();
+            animate();
+        })();
+    </script>
+</body>
+</html>
