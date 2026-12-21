@@ -1,12 +1,24 @@
+# 🪟 Glassmorphism New Year 2027 Greeting Card
 
-### Key Technical Decisions
+A frosted-glass parallax greeting card with an animated aurora background. Tilting your cursor (desktop) or phone (mobile) shifts the depth layers in real-time using CSS 3D transforms and smooth interpolation.
 
-1.  **Vanilla JS over Frameworks**: Device orientation APIs require direct event binding and async permission flows that don't map cleanly to reactive frameworks. The parallax loop runs at 60fps via `requestAnimationFrame` with zero virtual DOM overhead.
+## ✨ Features
 
-2.  **Lerp Smoothing**: Raw gyroscope data is noisy. Direct mapping causes visible jitter. The linear interpolation formula (`current += (target - current) * 0.08`) acts as a low-pass filter, creating the premium "weighted glass" feel that distinguishes this from basic CSS hover effects.
+- **True Glassmorphism**: `backdrop-filter: blur(20px) saturate(1.4)` with layered transparency
+- **Animated Aurora Background**: Multi-stop radial gradients with slow CSS keyframe drift
+- **Mouse Parallax (Desktop)**: Cursor position maps to 3D card rotation with lerp smoothing
+- **Device Orientation Parallax (Mobile)**: Gyroscope-driven tilt with iOS 13+ permission handling
+- **Multi-Layer Depth**: 3 glass cards + 3 floating orbs at different Z-depths for convincing parallax
+- **Responsive Typography**: `clamp()`-based fluid sizing from mobile to ultrawide
+- **Accessibility**: Respects `prefers-reduced-motion` by disabling all animations
+- **Zero Dependencies**: Pure HTML/CSS/Vanilla JS — no build step required
 
-3.  **Three-Layer Card System**: True parallax requires at least 3 depth planes. Two layers look flat; three creates convincing spatial separation. The floating orbs at positive Z-values provide foreground reference points that make the backward depth readable.
+## 🚀 Quick Start
 
-4.  **iOS Permission UX**: Rather than failing silently on iOS, the code detects the permission requirement and shows a styled button. This is critical because `DeviceOrientationEvent.requestPermission()` *must* be called from a user gesture — it cannot be auto-triggered on page load.
+```bash
+# Just open the file directly
+open index.html
 
-5.  **Backdrop-Filter Saturation Boost**: Adding `saturate(1.4)` alongside `blur(20px)` compensates for the desaturation that blur naturally causes. This keeps the aurora colors vibrant through the glass rather than washed out — a subtle detail most glassmorphism implementations miss.
+# Or serve locally (required for iOS sensor permissions on some browsers)
+npx serve .
+python3 -m http.server 8000
